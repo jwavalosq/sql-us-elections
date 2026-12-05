@@ -53,4 +53,4 @@ All 16 CSVs in data/processed/ are copies of the verified processed files from t
 - No bills enacted per Congress table was built. The source project cut it for lack of a clean verified table, and this project does not guess it either.
 - No district level 2026 race ratings were built. The source project presents aggregate forecast categories only.
 - No churn classifier or forecast was built. No language model was trained or used.
-- Local build only, Dec 4, 2026. Nothing was published to GitHub, nothing was posted anywhere, and nothing was signed into anywhere.
+- Published at github.com/jwavalosq/sql-us-elections, story site https://jwavalosq.github.io/sql-us-elections/ Nothing was posted anywhere, and nothing was signed into anywhere.
