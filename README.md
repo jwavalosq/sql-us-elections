@@ -4,7 +4,7 @@ I started with a simple question. How do American elections actually work, in th
 
 Every four years, Americans elect a president. Every two years, halfway through a president's term, they elect a new House and about a third of the Senate. Those midterms almost always cost the president's party seats. The popular vote winner lost the presidency twice, in 2000 and 2016. I wanted to see those patterns in the numbers, election by election, state by state, and to say plainly where the data is strong and where it is not.
 
-Local build only. This project lives in a local folder and has not been published to GitHub or posted anywhere. It waits for my explicit publish go.
+Published at github.com/jwavalosq/sql-us-elections, story site https://jwavalosq.github.io/sql-us-elections/ Nothing has been posted to LinkedIn.
 
 ## The question I started with
 
@@ -133,4 +133,4 @@ No language model was trained or used here. This project is SQL only, by design:
 - `data/processed/`: the 16 source CSVs, copied from the verified US elections Python project.
 - `BUILD_REPORT.md`, `PROVENANCE.md`: sources, build steps, verification log.
 
-Local build only. Not published to GitHub, not posted anywhere. Awaiting an explicit publish go.
+Published at github.com/jwavalosq/sql-us-elections, story site https://jwavalosq.github.io/sql-us-elections/
