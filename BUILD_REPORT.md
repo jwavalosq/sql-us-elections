@@ -2,7 +2,7 @@
 
 ## What was built
 
-A SQL only portfolio project on the verified US elections data from the published Python project, in the same story driven style as the China in SQL, Executive Orders in SQL, and Retail in SQL projects, but on American elections: presidential elections, midterms, trifectas, vetoes, executive orders, confirmations, shutdowns, and the November 2026 stakes. Local build only, Dec 4, 2026. Nothing was published to GitHub, nothing was posted anywhere, and nothing was signed into anywhere. It waits for an explicit publish go.
+A SQL only portfolio project on the verified US elections data from the published Python project, in the same story driven style as the China in SQL, Executive Orders in SQL, and Retail in SQL projects, but on American elections: presidential elections, midterms, trifectas, vetoes, executive orders, confirmations, shutdowns, and the November 2026 stakes. Published at github.com/jwavalosq/sql-us-elections, story site https://jwavalosq.github.io/sql-us-elections/ Built locally Dec 4, 2026. Nothing was posted anywhere, and nothing was signed into anywhere.
 
 ## Sources
 
@@ -79,5 +79,5 @@ Corrections made during verification (caught before delivery, not glossed over):
 ## What was not done
 
 - No November 2026 results were added, because none are in the source project and none were invented. The 2026 tables hold stakes, forecasts, and polls only. Pending follow-up: add a 2026 results row to midterm_history and to the stakes tables once official results are in, and update the story site chapters that say results are pending.
-- No GitHub publish, no LinkedIn post, no Pages site. Local build only, awaiting an explicit publish go.
+- Published to GitHub Dec 4, 2026, with a Pages story site. No LinkedIn post.
 - No rows were invented. No data was re-downloaded. No language model was trained or used.
