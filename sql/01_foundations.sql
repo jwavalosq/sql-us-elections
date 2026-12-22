@@ -20,17 +20,18 @@
 -- presidential election, 1976 to 2024. presidential_state,
 -- 663 rows, one per state and election. swing_states, 13 rows.
 -- house_winners, 10,863 rows, one per House district and
--- election. house_seats, 25 rows, and house_division, 25 rows.
--- senate_winners, 841 rows, and senate_division, 25 rows.
--- midterm_history, 12 rows, 1978 to 2022. vetoes, 8 rows.
+-- election. house_seats, 25 rows, and house_division, 26 rows.
+-- senate_winners, 841 rows, and senate_division, 26 rows.
+-- midterm_history, 13 rows, 1978 to 2026. vetoes, 8 rows.
 -- executive_orders, 8 rows. judicial_confirmations, 8 rows.
 -- shutdowns, 6 rows. stakes_2026, 3 rows. forecasts_2026,
 -- 6 rows. polls_2026, 6 rows. All figures come from the
 -- verified elections project CSVs. See PROVENANCE.md.
--- No November 2026 results are in this file. The midterm
--- happened on Nov 3, 2026, after the source project was
--- built, so the 2026 tables hold stakes, forecasts, and
--- polls only, no results.
+-- The November 2026 results were added on Dec 21, 2026,
+-- after all races were called. Final House: Democrats 260,
+-- Republicans 175. Final Senate: Democratic caucus 56,
+-- Republicans 44. The stakes, forecasts, and polls tables
+-- stay as the pre election record, untouched.
 -- ============================================================
 
 -- Query 1.1: The first 5 presidential elections in the file.
@@ -70,11 +71,13 @@ WHERE wrong_winner = 1
 ORDER BY year ASC;
 
 -- Query 1.4: Every midterm in the file, oldest first.
--- The midterm_history table has 12 rows, 1978 to 2022.
--- The House change column is negative in 10 of the 12 rows.
+-- The midterm_history table has 13 rows, 1978 to 2026.
+-- The House change column is negative in 11 of the 13 rows.
 -- The two exceptions are 1998, Democrats gained 5 seats, and
 -- 2002, Republicans gained 8 seats. The worst loss is 2010,
--- Democrats lost 64 House seats.
+-- Democrats lost 64 House seats. The newest row is 2026:
+-- Republicans went from 219 House seats to 175, a loss of
+-- 44, and from 53 Senate seats to 44, a loss of 9.
 SELECT *
 FROM midterm_history
 ORDER BY midterm_year ASC;
@@ -111,14 +114,17 @@ FROM shutdowns
 WHERE days >= 20
 ORDER BY days DESC;
 
--- Query 1.8: What is at stake in November 2026.
+-- Query 1.8: What was at stake in November 2026, before the election.
 -- The stakes_2026 table has 3 rows: House, Senate, and
 -- governorships. The House has 435 seats up, with 218 seated
 -- Republicans, 214 seated Democrats, 1 independent who caucuses
 -- with Republicans, and 2 vacant seats. The Senate has 35 seats
 -- up, 22 held by Republicans and 13 by Democrats. 36
 -- governorships are up, 18 held by each party. These are facts
--- as of Nov 2, 2026. No results are in this table.
+-- as of Nov 2, 2026, the day before the election, kept as the
+-- pre election record. What actually happened: Democrats won
+-- the House 260 to 175 and the Senate caucus 56 to 44, and
+-- governors finished at 30 Democrats and 20 Republicans.
 SELECT *
 FROM stakes_2026;
 
@@ -143,6 +149,12 @@ ORDER BY date DESC;
 -- categories, and 18 as toss-ups. The earliest, Oct 9, put
 -- 213 Democratic, 201 Republican, and 21 toss-ups, so the
 -- Democratic categories rose by 9 seats over those 3 weeks.
+-- These are pre election forecasts, kept untouched. The actual
+-- result, Democrats 260 House seats, beat even the case where
+-- Democrats won every toss-up, 240 seats, by 20 seats.
+-- These are pre election forecasts, kept untouched. The actual
+-- result, Democrats 260 House seats, beat even the case where
+-- Democrats won every toss-up, 240 seats, by 20 seats.
 SELECT forecaster, date, dem_category, rep_category, toss_ups
 FROM forecasts_2026
 WHERE chamber = 'House'

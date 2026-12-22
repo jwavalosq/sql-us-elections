@@ -5,11 +5,10 @@
 -- Try each question yourself first, then read the answer.
 -- Every number below comes from the tables in this project.
 -- Sources are named in PROVENANCE.md. No figure is invented.
--- No November 2026 result is in this project. The midterm
--- happened on Nov 3, 2026, after the source project was built,
--- so question 5 ends with what was at stake and what the
--- October 2026 forecasts said, and the results section is
--- labeled as pending.
+-- The November 2026 results were added on Dec 21, 2026,
+-- after all races were called. Question 5 now scores the
+-- October 2026 pre election forecasts against what actually
+-- happened: Democrats flipped both chambers.
 -- ============================================================
 
 -- Capstone 1: When did the popular vote winner lose the presidency?
@@ -40,15 +39,16 @@ WHERE wrong_winner = 1
 ORDER BY year ASC;
 
 -- Capstone 2: How bad is the midterm penalty, and what are the exceptions?
--- Answer: the president's party lost House seats in 10 of 12
--- midterms, 1978 to 2022, by an average of 21.17 seats and a
--- median of 14 seats. The exceptions are 1998, Democrats gained
+-- Answer: the president's party lost House seats in 11 of 13
+-- midterms, 1978 to 2026, by an average of 22.92 seats and a
+-- median of 15 seats. The exceptions are 1998, Democrats gained
 -- 5 under Clinton, and 2002, Republicans gained 8 under George
 -- W. Bush. The worst losses are 2010, Democrats lost 64 under
--- Obama, and 1994, Democrats lost 54 under Clinton. In the
--- Senate the president's party gained in 3 midterms, 1982,
--- 2002, and 2018, broke even in 2, 1998 and 2022, and lost in
--- 7, for an average loss of 3.25 seats. This query returns the
+-- Obama, 1994, Democrats lost 54 under Clinton, and 2026,
+-- Republicans lost 44 under Trump. In the Senate the
+-- president's party gained in 3 midterms, 1982, 2002, and
+-- 2018, broke even in 2, 1998 and 2022, and lost in 8, for an
+-- average loss of 3.69 seats. This query returns the
 -- full midterm table with a penalty label, so the exceptions
 -- are visible in the same result as the rule.
 SELECT midterm_year,
@@ -58,21 +58,22 @@ SELECT midterm_year,
        senate_change,
        CASE
            WHEN house_change > 0 THEN 'Exception: gained seats'
-           WHEN house_change < -30 THEN 'Big loss: 30 or more seats'
+           WHEN house_change <= -30 THEN 'Big loss: 30 or more seats'
            ELSE 'Loss: under 30 seats'
        END AS penalty_label
 FROM midterm_history
 ORDER BY midterm_year ASC;
 
 -- Capstone 3: How often does a trifecta survive a midterm?
--- Answer: 6 presidents entered a midterm holding a trifecta,
--- and 5 of the 6 lost it. Only Jimmy Carter in 1978 kept it.
--- The 5 who lost it are Clinton in 1994, George W. Bush in
--- 2006, Obama in 2010, Trump in 2018, and Biden in 2022. The
--- only midterm that created a trifecta is 2002, when George W.
--- Bush entered divided and left unified. So a trifecta survived
--- 1 of 6 midterms, and was created in 1 of 6 divided starts.
--- This query lists the 6 trifecta entries and the 1 creation,
+-- Answer: 7 presidents entered a midterm holding a trifecta,
+-- and 6 of the 7 lost it, 85.7 percent. Only Jimmy Carter in
+-- 1978 kept it. The 6 who lost it are Clinton in 1994, George
+-- W. Bush in 2006, Obama in 2010, Trump in 2018, Biden in
+-- 2022, and Trump again in 2026. The only midterm that
+-- created a trifecta is 2002, when George W. Bush entered
+-- divided and left unified. So a trifecta survived 1 of 7
+-- midterms, and was created in 1 of 6 divided starts. This
+-- query lists the 7 trifecta entries and the 1 creation,
 -- with the before and after state in plain words.
 SELECT midterm_year,
        president,
@@ -121,8 +122,9 @@ INNER JOIN judicial_confirmations AS j
     ON v.president = j.president
 ORDER BY v.total_vetoes DESC;
 
--- Capstone 5: What is at stake in November 2026, and what did the forecasts say?
--- Answer: the House starts at 218 seated Republicans, 214
+-- Capstone 5: What was at stake in November 2026, what did the forecasts say, and what actually happened?
+-- Answer: before the election, the House stood at 218 seated
+-- Republicans, 214
 -- seated Democrats, 1 independent who caucuses with
 -- Republicans, and 2 vacant seats, a working margin of 219 to
 -- 214. Democrats need a net gain of 4 seats to reach 218. The
@@ -137,10 +139,28 @@ ORDER BY v.total_vetoes DESC;
 -- Silver Bulletin, Oct 28, Democrats ahead by 8.7 points, and
 -- RealClearPolling, Oct 30, ahead by 8.9. Trump job approval:
 -- RealClearPolitics average, Oct 26, 38.4 percent approve,
--- 60.1 percent disapprove. None of this is a result. The
--- election happened on Nov 3, 2026, after the source project
--- was built. The results section is pending, and a follow-up
--- row belongs here once official results are in. This query
+-- 60.1 percent disapprove. All of that is the pre election
+-- record, kept untouched. What actually happened on Nov 3,
+-- 2026: all races were called, the last House races being the
+-- Louisiana runoffs of Dec 12, 2026, called by AP for
+-- Republicans. Democrats won the House 260 to 175 and flipped
+-- the Senate to a 56 to 44 Democratic caucus, 54 Democrats
+-- plus 2 independents. Republicans lost 44 House seats from
+-- the 119th Congress division of 219, while Democrats gained
+-- a net 45, from 215 to 260, because one seat was vacant at
+-- convening. In the Senate, 35 seats were up, Democrats won
+-- 22 and Republicans 13, a net gain of 9, with flips in NC,
+-- SC, OH, KS, ME, AK, MS, TX, and IA. Governors finished at
+-- 30 Democrats and 20 Republicans. The House popular vote,
+-- Democrats 56.3 percent and Republicans 42.1 percent, is an
+-- unofficial Cook tally, and FEC certified national totals
+-- were not yet available on Dec 21, 2026. Turnout was about
+-- 49.1 percent of eligible voters, preliminary. Against the
+-- forecasts, the actual House result beat even an all
+-- toss-ups Democratic outcome, 240 seats, by 20 seats, and
+-- the actual Senate caucus, 56, beat the all toss-ups outcome
+-- of 54 by 2 seats. The forecasts pointed the right way and
+-- still understated the result. This query
 -- joins the stakes to the latest Cook forecast per chamber, and
 -- keeps the governorships row with NULL forecast columns,
 -- because there is no Cook governor forecast row in this file.

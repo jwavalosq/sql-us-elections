@@ -4,9 +4,9 @@ Run from the project root, after scripts/load_database.py:
     python3 scripts/export_results.py
 
 The CSVs feed the charts in scripts/make_charts.py and let a reader
-check every headline number without running SQL by hand. No November
-2026 results are in any of these files. The 2026 CSVs hold stakes,
-forecasts, and polls only.
+check every headline number without running SQL by hand. The November
+2026 results are in midterm_history and the two division files. The
+stakes, forecasts, and polls CSVs stay as the pre election record.
 """
 
 import csv

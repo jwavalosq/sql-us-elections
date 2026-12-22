@@ -31,14 +31,16 @@ Tables built:
     house_seats: 25 rows, House seats by party per election
         year, from the keithpotz mirror of the MIT House file.
         Cross check only, see the honest notes below.
-    house_division: 25 rows, official party division per
-        Congress, 95th to 119th. This is the source for the
+    house_division: 26 rows, official party division per
+        Congress, 95th to 120th. This is the source for the
         midterm House series.
     senate_winners: 841 rows, one per Senate race, 1976 to
         2024, including 17 special elections.
-    senate_division: 25 rows, official party division per
-        Congress, 95th to 119th, from senate.gov.
-    midterm_history: 12 rows, one per midterm, 1978 to 2022.
+    senate_division: 26 rows, official party division per
+        Congress, 95th to 120th. The 95th to 119th rows are
+        from senate.gov. The 120th row is the Nov 3, 2026
+        result, 54 Democrats, 44 Republicans, 2 independents.
+    midterm_history: 13 rows, one per midterm, 1978 to 2026.
         House and Senate seat changes, trifecta before and
         after, midterm turnout where the source reports it.
     vetoes: 8 rows, one per president, Carter to Biden.
@@ -48,22 +50,32 @@ Tables built:
         Article III confirmations, Carter to Biden.
     shutdowns: 6 rows, major federal shutdowns, 1995 to 2025.
     stakes_2026: 3 rows, House, Senate, and governorships,
-        what is up in November 2026, as of Nov 2, 2026.
+        what was up in November 2026, as of Nov 2, 2026,
+        before the election. Kept as the pre election record.
     forecasts_2026: 6 rows, Cook and Sabato ratings as
-        reported in October 2026. Forecasts, not results.
+        reported in October 2026. Pre election forecasts,
+        kept untouched so they can be scored against the
+        actual result.
     polls_2026: 6 rows, generic ballot and Trump job approval
         averages and polls, October 2026. Context, not
         predictions.
 
 Honest notes, handled here and documented, not hidden:
-    - No November 2026 results exist in this file. The midterm
-      happened on Nov 3, 2026, after the Python project was
-      built on Nov 2, 2026. Chapter 04 of that project, and
-      the stakes, forecasts, and polls tables here, cover
-      what was at stake and what October 2026 forecasts said.
-      No 2026 result is invented anywhere in this project.
-      A follow-up row can be added once official results
-      are in.
+    - The November 2026 results were added on Dec 21, 2026,
+      after all races were called. The last House races,
+      the Louisiana runoffs of Dec 12, 2026, were called by
+      AP for Republicans. Final House: Democrats 260,
+      Republicans 175. Final Senate: Democratic caucus 56,
+      54 Democrats plus 2 independents, Republicans 44.
+      Democrats flipped both chambers and the Republican
+      trifecta was lost. Sources are in PROVENANCE.md.
+      The stakes, forecasts, and polls tables stay as the
+      pre election record, untouched. The House popular
+      vote tally, Democrats 56.3 percent, Republicans 42.1
+      percent, is an unofficial Cook tally. FEC certified
+      national totals were not yet available on Dec 21,
+      2026. Turnout, about 49.1 percent of eligible voters,
+      is preliminary.
     - The House mirror misses 10 Texas districts in 1996
       and differs from the official division table by 0 to
       4 seats in most years, and by 4 seats in 2010. The

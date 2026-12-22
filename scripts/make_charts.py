@@ -4,8 +4,9 @@ Run from the project root, after scripts/export_results.py:
     python3 scripts/make_charts.py
 
 Only matplotlib is used. Titles are plain words, no em-dash anywhere.
-No chart shows a November 2026 result. The 2026 data is forecasts
-and polls only, and no chart here invents an outcome.
+Charts 04 and 05 now run 1978 to 2026 and include the actual
+November 2026 result. The October 2026 forecasts stay in their
+own table, labeled pre election.
 """
 
 import csv
@@ -90,11 +91,11 @@ def main():
 
     midterm = read_csv("midterm_history.csv")
     bar_chart(midterm, "midterm_year", "house_change",
-              "House seat change for the president's party, 1978 to 2022",
+              "House seat change for the president's party, 1978 to 2026",
               "Seats", "04_house_change.png", rotate=45)
 
     bar_chart(midterm, "midterm_year", "senate_change",
-              "Senate seat change for the president's party, 1978 to 2022",
+              "Senate seat change for the president's party, 1978 to 2026",
               "Seats", "05_senate_change.png", rotate=45)
 
     vetoes = read_csv("vetoes_by_president.csv")

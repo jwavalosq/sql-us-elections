@@ -21,12 +21,12 @@
 -- Query 5.1: How bad is each midterm loss? Bucket the House changes.
 -- The CTE names the first step, labeling every midterm. The
 -- main query then counts the labels. Buckets: Big loss, 30 or
--- more seats, 4 midterms: 1994, 2006, 2010, 2018. Loss, under
--- 30 seats, 6 midterms: 1978, 1982, 1986, 1990, 2014, 2022.
--- Gain, 2 midterms: 1998 and 2002. No midterm in the file ends
--- exactly even in the House. The average loss of 21.17 seats
--- hides this spread: a third of midterms are big losses, half
--- are smaller losses, and 2 are gains.
+-- more seats, 5 midterms: 1994, 2006, 2010, 2018, 2026. Loss,
+-- under 30 seats, 6 midterms: 1978, 1982, 1986, 1990, 2014,
+-- 2022. Gain, 2 midterms: 1998 and 2002. No midterm in the
+-- file ends exactly even in the House. The average change of
+-- minus 22.92 seats hides this spread: 5 of 13 midterms are
+-- big losses, 6 are smaller losses, and 2 are gains.
 WITH bucketed AS (
     SELECT midterm_year,
            president,
@@ -99,12 +99,15 @@ ORDER BY avg_close_states DESC;
 -- Query 5.4: The trifecta scorecard, in one CTE chain.
 -- The first CTE counts the midterms by their before and after
 -- trifecta state. The main query turns those counts into the
--- scorecard: 6 presidents entered a midterm holding a
--- trifecta, 5 of the 6 lost it, and only Jimmy Carter in 1978
--- kept it. The only midterm that created a trifecta was 2002,
--- when Republicans held the White House and gained both
--- chambers. A trifecta is hard to hold through a midterm, and
--- this file shows it in 12 rows, not in a headline.
+-- scorecard: 7 presidents entered a midterm holding a
+-- trifecta, 6 of the 7 lost it, 85.7 percent, and only Jimmy
+-- Carter in 1978 kept it. The newest loss is 2026, when
+-- Republicans entered holding the White House, the House, and
+-- the Senate, and Democrats flipped both chambers. The only
+-- midterm that created a trifecta was 2002, when Republicans
+-- held the White House and gained both chambers. A trifecta
+-- is hard to hold through a midterm, and this file shows it
+-- in 13 rows, not in a headline.
 WITH counts AS (
     SELECT
         SUM(CASE WHEN unified_before = 1 THEN 1 ELSE 0 END) AS entered_with_trifecta,
@@ -150,7 +153,7 @@ SELECT president,
 FROM per_year
 ORDER BY vetoes_per_year DESC;
 
--- Query 5.6: The October 2026 forecasts against the majority line.
+-- Query 5.6: The October 2026 pre election forecasts against the majority line.
 -- The CTE takes the latest forecast per chamber, then the main
 -- query compares the Democratic category count with the seats
 -- needed for a majority: 218 in the House, 51 in the Senate.
@@ -159,8 +162,12 @@ ORDER BY vetoes_per_year DESC;
 -- toss-ups. Cook, Oct 6, 2026, puts 47 Senate seats in
 -- Democratic aligned categories, 4 below the 51 line, with 46
 -- Republican and 7 toss-ups. The categories are not seats won.
--- A seat in a Democratic category is a forecast, and 18 House
--- toss-ups can move either way. No result is in this table.
+-- A seat in a Democratic category was a forecast, not a seat
+-- won, and the 18 House toss-ups could have moved either way.
+-- What actually happened: Democrats won the House 260 to 175
+-- and the Senate caucus 56 to 44, past both forecasts. The
+-- forecast table stays untouched, labeled pre election, so
+-- the miss can be measured instead of forgotten.
 WITH latest AS (
     SELECT chamber,
            MAX(date) AS latest_date

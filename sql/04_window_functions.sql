@@ -60,8 +60,9 @@ LIMIT 10;
 -- previous midterm's House change. The change column subtracts
 -- it, so you see the swing from one midterm to the next. The
 -- biggest swing is 1994: minus 54 after minus 8 in 1990, a
--- swing of minus 46 seats. The next biggest is 2010: minus 64
--- after minus 30 in 2006, a swing of minus 34. The first row,
+-- swing of minus 46 seats. The next biggest swing is minus
+-- 34 seats, twice: 2010, minus 64 after minus 30 in 2006, and
+-- 2026, minus 44 after minus 10 in 2022. The first row,
 -- 1978, has no previous midterm in the file, so LAG returns
 -- NULL and the change is NULL too.
 SELECT midterm_year,

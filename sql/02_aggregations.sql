@@ -53,12 +53,14 @@ FROM presidential_national;
 -- Query 2.3: The midterm penalty, in one row.
 -- SUM(CASE WHEN ...) counts only the rows that meet the
 -- condition, so this query counts losing midterms without a
--- second query. The president's party lost House seats in 10
--- of 12 midterms, by an average of 21.17 seats and a median
--- of 14 seats. The worst House loss is 64 seats in 2010, the
--- best result is a gain of 8 seats in 2002. In the Senate the
--- average change is minus 3.25 seats, with a worst loss of
--- 10 seats in 1994.
+-- second query. The president's party lost House seats in 11
+-- of 13 midterms, 1978 to 2026, by an average of 22.92 seats
+-- and a median of 15 seats. The worst House loss is 64 seats
+-- in 2010, then 54 in 1994, then 44 in 2026. The best result
+-- is a gain of 8 seats in 2002. In the Senate the president's
+-- party gained in 3 midterms, broke even in 2, and lost in 8,
+-- for an average change of minus 3.69 seats, with a worst
+-- loss of 10 seats in 1994.
 SELECT COUNT(*) AS midterms,
        SUM(CASE WHEN house_change < 0 THEN 1 ELSE 0 END) AS house_losses,
        ROUND(AVG(house_change), 2) AS avg_house_change,
@@ -73,7 +75,9 @@ FROM midterm_history;
 -- Query 2.4: The midterm penalty by the president's party.
 -- GROUP BY president_party gives one row per party. Both
 -- parties lose House seats on average in midterms: Democrats
--- average minus 25.17 seats, Republicans average minus 17.17.
+-- average minus 25.17 seats over 6 midterms, Republicans
+-- average minus 21.0 seats over 7 midterms. In the Senate,
+-- Democrats average minus 4.5 seats, Republicans minus 3.0.
 -- The two gain years split by party: 1998 was a Democratic
 -- gain of 5, 2002 was a Republican gain of 8. The penalty is
 -- not a one party story.
@@ -184,11 +188,14 @@ FROM swing_states;
 -- Query 2.12: Which party loses more in midterms, on average?
 -- HAVING filters groups after GROUP BY has built them. This
 -- query keeps only parties whose average House change is worse
--- than minus 20 seats. Only Democrats pass that filter, at
--- minus 25.17. Republicans average minus 17.17, so they are
--- filtered out. Both parties lose on average, but the
--- Democratic average is worse, because 1994 and 2010, the two
--- biggest losses, both fell on Democratic presidents.
+-- than minus 20 seats. Now both parties pass that filter:
+-- Democrats at minus 25.17 and Republicans at minus 21.0.
+-- Before the 2026 result, the Republican average was minus
+-- 17.17 and Republicans were filtered out. The 44 seat
+-- Republican loss in 2026 pushed their average past minus
+-- 20. The Democratic average is still worse, because 1994
+-- and 2010, the two biggest losses, both fell on Democratic
+-- presidents.
 SELECT president_party,
        COUNT(*) AS midterms,
        ROUND(AVG(house_change), 2) AS avg_house_change

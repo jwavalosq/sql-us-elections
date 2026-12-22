@@ -75,7 +75,10 @@ ORDER BY hs.year ASC;
 -- Clinton's 1996 win by 8.60 points, and 2002 followed Bush's
 -- 2000 popular vote loss. The two worst losses, 1994 and 2010,
 -- followed Democratic wins by 5.79 and 7.40 points. A prior win
--- does not protect a president's party two years later.
+-- does not protect a president's party two years later. The
+-- newest row makes the same point: the 2026 midterm followed
+-- the 2024 Republican popular vote win by 1.47 points, and
+-- Republicans still lost 44 House seats and 9 Senate seats.
 SELECT m.midterm_year,
        m.president,
        m.president_party,
@@ -91,13 +94,12 @@ ORDER BY m.midterm_year ASC;
 -- Join house_division to itself: the first alias is one
 -- Congress, the second alias is the next Congress, and the
 -- WHERE clause keeps only rows where the majority changed.
--- House control flipped 5 times from the 95th to the 119th
+-- House control flipped 6 times from the 95th to the 120th
 -- Congress: 1995, Democrats to Republicans, 2007, Republicans
 -- to Democrats, 2011, Democrats to Republicans, 2019,
--- Republicans to Democrats, and 2023, Democrats to
--- Republicans. The House changed hands in the midterms of
--- 1994, 2006, 2010, and 2018, and in the 2022 midterm it
--- flipped again for 2023.
+-- Republicans to Democrats, 2023, Democrats to Republicans,
+-- and 2027, Republicans to Democrats. Every flip came out of
+-- a midterm: 1994, 2006, 2010, 2018, 2022, and 2026.
 SELECT d1.congress AS congress_before,
        d1.years AS years_before,
        d1.majority AS majority_before,
@@ -110,14 +112,16 @@ INNER JOIN house_division AS d2
 WHERE d1.majority <> d2.majority
 ORDER BY d1.congress ASC;
 
--- Query 3.5: Which presidential election has no midterm row yet?
+-- Query 3.5: Does every presidential election now have a midterm row?
 -- LEFT JOIN keeps every presidential election, and fills NULL
 -- where midterm_history has no match. The join key is
--- midterm_year = year + 2. Twelve elections match a midterm.
--- The 2024 election does not: its midterm is November 2026,
--- and no official 2026 results are in this file. The NULLs
--- are the point. They show the gap in the data instead of
--- hiding it. Do not fill them in with a forecast.
+-- midterm_year = year + 2. All 13 elections now match a
+-- midterm, because the November 2026 results were added on
+-- Dec 21, 2026. The 2024 row now shows the 2026 midterm:
+-- Republicans lost 44 House seats and 9 Senate seats. Before
+-- that update, this same query showed NULLs on the 2024 row,
+-- and the NULLs were the honest point: the gap stayed visible
+-- instead of being filled in with a forecast.
 SELECT p.year,
        p.ev_winner,
        m.midterm_year,
@@ -148,7 +152,7 @@ INNER JOIN executive_orders AS e
     ON v.president = e.president
 ORDER BY v.total_vetoes DESC;
 
--- Query 3.7: What is at stake, joined to the latest forecast.
+-- Query 3.7: What was at stake, joined to the latest pre election forecast.
 -- INNER JOIN matches stakes_2026 to forecasts_2026 on chamber.
 -- Only the House and Senate match, so the join returns 2 rows.
 -- The governorships row drops out, because there is no forecast
@@ -160,7 +164,11 @@ ORDER BY v.total_vetoes DESC;
 -- the stakes, Democrats need a net gain of 4, with the Cook
 -- Senate forecast, Oct 6, 2026, 47 Democratic aligned, 46
 -- Republican, 7 toss-ups. Both forecasts are labeled with
--- source and date. Neither is a result.
+-- source and date, and both are pre election forecasts, kept
+-- untouched. What actually happened beat both: Democrats won
+-- the House 260 to 175, 20 seats past the 240 they would have
+-- reached by winning every toss-up, and the Senate caucus 56
+-- to 44, 2 seats past the 54 from winning every toss-up.
 SELECT s.chamber,
        s.seats_up,
        s.notes AS stakes_notes,
